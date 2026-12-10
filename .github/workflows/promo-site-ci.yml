@@ -1,0 +1,26 @@
+name: Promotional site CI
+on:
+  pull_request:
+    paths:
+      - 'site/**'
+      - 'workers/**'
+      - 'wrangler.jsonc'
+      - '.github/workflows/promo-site-ci.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'site/**'
+      - 'workers/**'
+      - 'wrangler.jsonc'
+      - '.github/workflows/promo-site-ci.yml'
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - run: node --test workers/beta-events.test.mjs

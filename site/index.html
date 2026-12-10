@@ -112,8 +112,8 @@
           <h2 id="beta-title">Pomóż nam dopracować aplikację</h2>
           <p>Wynajmujesz mieszkanie lub chcesz sprawdzić, czy Ryczałt ułatwi Ci rozliczenia? Wypróbuj aplikację przez 14 dni. Nie musisz dodawać prawdziwych danych najemców — wybierz <strong>Zobacz demo</strong>.</p>
           <ol class="beta-steps">
-            <li><div><h3>Dołącz do grupy testerów</h3><p>Zaloguj się na konto Google używane na telefonie z Androidem. Dołącz do grupy lub poproś o dostęp.</p><a class="button" href="https://groups.google.com/g/smart-box-beta-testers">Dołącz do grupy</a></div></li>
-            <li><div><h3>Zgłoś udział i zainstaluj aplikację</h3><p>Po uzyskaniu dostępu otwórz link tym samym kontem, wybierz udział w testach i zainstaluj aplikację z Google Play. Pozostań w programie przez co najmniej 14 dni.</p><a class="button button-outline" href="https://play.google.com/apps/testing/pl.ryczalt.rental">Otwórz test w Google Play</a><small>Brak dostępu? Sprawdź konto Google i członkostwo w grupie.</small></div></li>
+            <li><div><h3>Dołącz do grupy testerów</h3><p>Zaloguj się na konto Google używane na telefonie z Androidem. Dołącz do grupy lub poproś o dostęp.</p><a class="button" href="https://groups.google.com/g/smart-box-beta-testers" data-beta-event="group">Dołącz do grupy</a></div></li>
+            <li><div><h3>Zgłoś udział i zainstaluj aplikację</h3><p>Po uzyskaniu dostępu otwórz link tym samym kontem, wybierz udział w testach i zainstaluj aplikację z Google Play. Pozostań w programie przez co najmniej 14 dni.</p><a class="button button-outline" href="https://play.google.com/apps/testing/pl.ryczalt.rental" data-beta-event="play">Otwórz test w Google Play</a><small>Brak dostępu? Sprawdź konto Google i członkostwo w grupie.</small></div></li>
             <li><div><h3>Sprawdź i podziel się opinią</h3><p>Przetestuj dodawanie mieszkania, potwierdzanie czynszu, podatek i przypomnienia. Daj znać, co działa, co jest niejasne i czego brakuje.</p><a class="feedback-link" href="https://play.google.com/store/apps/details?id=pl.ryczalt.rental">Przekaż prywatną opinię w Google Play</a><small>Możesz również skorzystać z grupy testerów. Nie udostępniaj danych najemców, adresów ani dokumentów finansowych.</small></div></li>
           </ol>
           <p class="beta-note">To wersja testowa, nie publiczne wydanie produkcyjne. Udział jest dobrowolny. Kalkulator na stronie pozostaje dostępny bez instalacji.</p>
@@ -132,8 +132,9 @@
         <details><summary>Czy kalkulator zastępuje księgową albo zeznanie PIT-28?</summary><p>Nie. Kalkulator ma charakter informacyjny, nie uwzględnia indywidualnej sytuacji podatkowej i nie składa zeznania PIT-28. Zweryfikuj wynik przed zapłatą lub rozliczeniem rocznym.</p></details>
       </section>
     </main>
-    <footer><a class="brand" href="/" aria-label="Ryczałt — początek strony"><span class="brand-mark" aria-hidden="true">R</span><span>ryczałt</span></a><p>Informacje mają charakter pomocniczy. Kalkulator nie stanowi porady podatkowej.</p><p>Strona korzysta z Cloudflare Web Analytics do pomiaru wizyt i wydajności; wpisane kwoty nie są wysyłane do analityki.</p></footer>
+    <footer><a class="brand" href="/" aria-label="Ryczałt — początek strony"><span class="brand-mark" aria-hidden="true">R</span><span>ryczałt</span></a><p>Informacje mają charakter pomocniczy. Kalkulator nie stanowi porady podatkowej.</p><p>Strona korzysta z Cloudflare Web Analytics do pomiaru wizyt i wydajności oraz anonimowego licznika kliknięć w linki testów; wpisane kwoty nie są wysyłane do analityki.</p></footer>
     <!-- Cloudflare Web Analytics: public landing page only -->
     <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "60e4f748182b45428ee9a17fa5de02c0", "spa": false}'></script>
+    <script defer src="/beta-events.js"></script>
   </body>
 </html>
