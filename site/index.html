@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#f5f6f8" />
-    <meta name="description" content="Bezpłatny kalkulator ryczałtu od najmu prywatnego na 2026 rok. Sprawdź stawki 8,5% i 12,5%, limit przychodu i orientacyjny podatek." />
+    <meta name="description" content="Bezpłatny kalkulator ryczałtu od najmu prywatnego na 2026 rok. Oblicz podatek i poznaj aplikację Android do ewidencji czynszu, podatku i terminów." />
     <meta name="robots" content="index,follow" />
     <link rel="canonical" href="https://ryczalt.smart-box.workers.dev/" />
     <meta property="og:url" content="https://ryczalt.smart-box.workers.dev/" />
@@ -38,7 +38,7 @@
             {"@type":"Question","name":"Czy można odjąć koszty mieszkania od ryczałtu?","acceptedAnswer":{"@type":"Answer","text":"Ryczałt oblicza się od przychodu, a kosztów jego uzyskania nie odlicza się od podstawy. Kalkulator nie uwzględnia indywidualnych odliczeń podatkowych."}},
             {"@type":"Question","name":"Kiedy płaci się ryczałt od najmu?","acceptedAnswer":{"@type":"Answer","text":"Ryczałt można opłacać miesięcznie lub kwartalnie, jeśli spełnia się warunki ustawowe. Zasadniczo wpłata przypada do 20. dnia po okresie rozliczeniowym; sprawdź aktualne terminy i wyjątki w informacjach Ministerstwa Finansów."}},
             {"@type":"Question","name":"Czy kalkulator zapisuje wpisane kwoty?","acceptedAnswer":{"@type":"Answer","text":"Nie. Obliczenie działa w przeglądarce i wpisane kwoty nie są wysyłane na serwer."}},
-            {"@type":"Question","name":"Czy aplikacja Ryczałt jest już dostępna?","acceptedAnswer":{"@type":"Answer","text":"Dostępna jest testowa aplikacja na Androida do instalacji ręcznej (APK, około 78 MB). To wydanie nie pochodzi ze sklepu Google Play i jest podpisane kluczem testowym. Android może poprosić o zezwolenie na instalację z tej strony. Późniejsze wydanie podpisane innym kluczem nie zaktualizuje tej instalacji; odinstalowanie aplikacji usuwa zapisane w niej lokalnie dane."}},
+            {"@type":"Question","name":"Czy aplikacja Ryczałt jest już dostępna?","acceptedAnswer":{"@type":"Answer","text":"Aplikacja nie jest jeszcze dostępna publicznie w Google Play. Możesz dołączyć do bezpłatnych zamkniętych testów na Androidzie przez grupę Smart Box Beta Testers, a następnie zgłosić udział w Google Play tym samym kontem Google."}},
             {"@type":"Question","name":"Czy kalkulator zastępuje księgową albo zeznanie PIT-28?","acceptedAnswer":{"@type":"Answer","text":"Nie. Kalkulator ma charakter informacyjny, nie uwzględnia indywidualnej sytuacji podatkowej i nie składa zeznania PIT-28. Zweryfikuj wynik przed zapłatą lub rozliczeniem rocznym."}}
           ]
         }
@@ -47,14 +47,14 @@
     <script defer src="/calculator.js"></script>
   </head>
   <body>
-    <header class="topbar"><a class="brand" href="/" aria-label="Ryczałt — strona główna"><span class="brand-mark" aria-hidden="true">R</span><span>ryczałt</span></a><a class="top-link" href="#aplikacja">Aplikacja</a></header>
+    <header class="topbar"><a class="brand" href="/" aria-label="Ryczałt — strona główna"><span class="brand-mark" aria-hidden="true">R</span><span>ryczałt</span></a><nav class="top-nav" aria-label="Nawigacja"><a class="top-link" href="#kalkulator">Kalkulator</a><a class="top-link" href="#aplikacja">Aplikacja</a><a class="top-link beta-link" href="#beta">Testy beta</a></nav></header>
     <main>
       <section class="hero" aria-labelledby="hero-title">
         <div class="hero-copy">
           <p class="eyebrow">Najem prywatny · rok podatkowy 2026</p>
           <h1 id="hero-title">Ryczałt od najmu 2026 — darmowy kalkulator podatku</h1>
           <p class="intro">Sprawdź orientacyjny podatek od przychodów z najmu prywatnego. Kalkulator stosuje stawki 8,5% i 12,5%; obliczenie wykonuje się w Twojej przeglądarce.</p>
-          <a class="button" href="#kalkulator">Oblicz podatek <span aria-hidden="true">↓</span></a>
+          <div class="actions"><a class="button" href="#kalkulator">Oblicz podatek <span aria-hidden="true">↓</span></a><a class="button button-outline" href="#aplikacja">Poznaj aplikację na Androida</a></div>
           <ul class="trust-list" aria-label="Informacje o kalkulatorze"><li>Bezpłatnie</li><li>Bez wysyłania kwot na serwer</li><li>Źródła z Ministerstwa Finansów</li></ul>
         </div>
         <aside class="hero-card" aria-label="Stawki ryczałtu od najmu prywatnego">
@@ -84,6 +84,7 @@
           </div>
           <p class="calculator-disclaimer">Szacunek zaokrągla podstawę do pełnych złotych. Nie obejmuje indywidualnych odliczeń, wcześniejszych wpłat ani wszystkich szczególnych sytuacji podatkowych. Zweryfikuj wyliczenie przed zapłatą.</p>
         </div>
+        <aside class="calc-cta"><div><strong>Rozliczasz najem co miesiąc?</strong><p>Nie musisz liczyć od nowa — testuj aplikację do ewidencji czynszu i podatku.</p></div><a class="button button-outline" href="#beta">Dołącz do testów beta</a></aside>
       </section>
 
       <section class="copy-section" aria-labelledby="rules-title">
@@ -98,10 +99,25 @@
       </section>
 
       <section class="feature-section" id="aplikacja" aria-labelledby="app-title">
-        <div><p class="eyebrow">Prościej pilnuj najmu</p><h2 id="app-title">Poznaj aplikację Ryczałt</h2><p>Aplikacja pomaga ewidencjonować otrzymany czynsz, sprawdzać wyliczony podatek i pilnować terminów płatności. Wpłaty potwierdzasz samodzielnie; dane pozostają lokalnie na Twoim urządzeniu.</p></div>
+        <div><p class="eyebrow">Prościej pilnuj najmu</p><h2 id="app-title">Czynsz, podatek i terminy w jednym miejscu</h2><p>Aplikacja pomaga ewidencjonować otrzymany czynsz, sprawdzać wyliczony podatek i pilnować terminów płatności. Wpłaty potwierdzasz samodzielnie; dane pozostają lokalnie na Twoim urządzeniu.</p></div>
         <div class="feature-grid" id="funkcje"><article><strong>01</strong><h3>Potwierdzone wpłaty</h3><p>Zapisuj faktycznie otrzymany czynsz, również wpłaty częściowe.</p></article><article><strong>02</strong><h3>Podatek i terminy</h3><p>Sprawdzaj ryczałt od zapisanych przychodów oraz przypomnienia.</p></article><article><strong>03</strong><h3>Dane pod kontrolą</h3><p>Aplikacja nie łączy się z bankiem ani nie synchronizuje danych z chmurą.</p></article></div>
-        <p class="release-note">Dostępna jest testowa aplikacja na Androida do instalacji ręcznej (APK, około 78 MB). To wydanie nie pochodzi ze sklepu Google Play i jest podpisane kluczem testowym. Android może poprosić o zezwolenie na instalację z tej strony. Późniejsze wydanie podpisane innym kluczem nie zaktualizuje tej instalacji; odinstalowanie aplikacji usuwa zapisane w niej lokalnie dane.</p>
-        <a class="button" href="https://github.com/spider-su/ryczalt/releases/download/v0.1.0-android-test/ryczalt.apk" download>Pobierz testowy APK (Android · 0.1.0) <span aria-hidden="true">↓</span></a>
+        <div class="app-gallery" aria-label="Ekrany aplikacji Ryczałt w trybie demo">
+          <figure><img src="/screenshots/dashboard.webp" width="540" height="960" loading="lazy" alt="Pulpit aplikacji z miesięcznym podsumowaniem czynszów i podatku"><figcaption>Pulpit i podsumowanie</figcaption></figure>
+          <figure><img src="/screenshots/apartments.webp" width="540" height="960" loading="lazy" alt="Lista dwóch przykładowych mieszkań w trybie demo"><figcaption>Mieszkania i najemcy</figcaption></figure>
+          <figure><img src="/screenshots/tax.webp" width="540" height="960" loading="lazy" alt="Podatek od najmu, status wpłaty i wykorzystanie progu"><figcaption>Podatek i termin wpłaty</figcaption></figure>
+        </div>
+        <p class="gallery-note">Rzeczywiste ekrany wersji testowej z fikcyjnymi danymi demo.</p>
+        <section class="beta-panel" id="beta" aria-labelledby="beta-title">
+          <p class="eyebrow">Android · bezpłatne testy zamknięte</p>
+          <h2 id="beta-title">Pomóż nam dopracować aplikację</h2>
+          <p>Wynajmujesz mieszkanie lub chcesz sprawdzić, czy Ryczałt ułatwi Ci rozliczenia? Wypróbuj aplikację przez 14 dni. Nie musisz dodawać prawdziwych danych najemców — wybierz <strong>Zobacz demo</strong>.</p>
+          <ol class="beta-steps">
+            <li><div><h3>Dołącz do grupy testerów</h3><p>Zaloguj się na konto Google używane na telefonie z Androidem. Dołącz do grupy lub poproś o dostęp.</p><a class="button" href="https://groups.google.com/g/smart-box-beta-testers">Dołącz do grupy</a></div></li>
+            <li><div><h3>Zgłoś udział i zainstaluj aplikację</h3><p>Po uzyskaniu dostępu otwórz link tym samym kontem, wybierz udział w testach i zainstaluj aplikację z Google Play. Pozostań w programie przez co najmniej 14 dni.</p><a class="button button-outline" href="https://play.google.com/apps/testing/pl.ryczalt.rental">Otwórz test w Google Play</a><small>Brak dostępu? Sprawdź konto Google i członkostwo w grupie.</small></div></li>
+            <li><div><h3>Sprawdź i podziel się opinią</h3><p>Przetestuj dodawanie mieszkania, potwierdzanie czynszu, podatek i przypomnienia. Daj znać, co działa, co jest niejasne i czego brakuje.</p><a class="feedback-link" href="https://play.google.com/store/apps/details?id=pl.ryczalt.rental">Przekaż prywatną opinię w Google Play</a><small>Możesz również skorzystać z grupy testerów. Nie udostępniaj danych najemców, adresów ani dokumentów finansowych.</small></div></li>
+          </ol>
+          <p class="beta-note">To wersja testowa, nie publiczne wydanie produkcyjne. Udział jest dobrowolny. Kalkulator na stronie pozostaje dostępny bez instalacji.</p>
+        </section>
       </section>
 
       <section class="faq-section" aria-labelledby="faq-title">
@@ -112,7 +128,7 @@
         <details><summary>Czy można odjąć koszty mieszkania od ryczałtu?</summary><p>Ryczałt oblicza się od przychodu, a kosztów jego uzyskania nie odlicza się od podstawy. Kalkulator nie uwzględnia indywidualnych odliczeń podatkowych.</p></details>
         <details><summary>Kiedy płaci się ryczałt od najmu?</summary><p>Ryczałt można opłacać miesięcznie lub kwartalnie, jeśli spełnia się warunki ustawowe. Zasadniczo wpłata przypada do 20. dnia po okresie rozliczeniowym; sprawdź aktualne terminy i wyjątki w informacjach Ministerstwa Finansów.</p></details>
         <details><summary>Czy kalkulator zapisuje wpisane kwoty?</summary><p>Nie. Obliczenie działa w przeglądarce i wpisane kwoty nie są wysyłane na serwer.</p></details>
-        <details><summary>Czy aplikacja Ryczałt jest już dostępna?</summary><p>Dostępna jest testowa aplikacja na Androida do instalacji ręcznej (APK, około 78 MB). To wydanie nie pochodzi ze sklepu Google Play i jest podpisane kluczem testowym. Android może poprosić o zezwolenie na instalację z tej strony. Późniejsze wydanie podpisane innym kluczem nie zaktualizuje tej instalacji; odinstalowanie aplikacji usuwa zapisane w niej lokalnie dane.</p></details>
+        <details><summary>Czy aplikacja Ryczałt jest już dostępna?</summary><p>Aplikacja nie jest jeszcze dostępna publicznie w Google Play. Możesz dołączyć do bezpłatnych zamkniętych testów na Androidzie przez grupę Smart Box Beta Testers, a następnie zgłosić udział w Google Play tym samym kontem Google.</p></details>
         <details><summary>Czy kalkulator zastępuje księgową albo zeznanie PIT-28?</summary><p>Nie. Kalkulator ma charakter informacyjny, nie uwzględnia indywidualnej sytuacji podatkowej i nie składa zeznania PIT-28. Zweryfikuj wynik przed zapłatą lub rozliczeniem rocznym.</p></details>
       </section>
     </main>
