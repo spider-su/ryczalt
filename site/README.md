@@ -11,3 +11,5 @@ The calculator canonical URL is `https://ryczalt.smart-box.workers.dev/`; the JD
 The JDG SEO page was ported from the customer web template in the separate `ryczalt_it` repository. Its visible FAQ and FAQPage JSON-LD must stay synchronized. The static copy is under `site/ryczalt-it/`; its independent stylesheet is colocated there. The Worker uses automatic trailing-slash HTML handling so `/ryczalt-it` redirects to the canonical `/ryczalt-it/` URL.
 
 Before deploying, run `npx wrangler whoami` from the repository root to confirm the expected Cloudflare account. Then run `npx wrangler deploy`. After deployment, verify `/`, `/ryczalt-it/`, `/ryczalt-it`, `/ryczalt-it/rental-landing.css`, `/robots.txt`, and `/sitemap.xml`; confirm `/ryczalt-it/` has the canonical URL and `FAQPage` metadata, and that `/wrangler.jsonc` and `/README.md` are not exposed as public assets.
+
+The rental landing page uses Cloudflare Web Analytics with the public hostname-specific beacon token and SPA tracking disabled. No calculator input is instrumented. The separate legacy JDG page is not tracked by this rental beacon.
