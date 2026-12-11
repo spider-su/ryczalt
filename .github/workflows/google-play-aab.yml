@@ -1,0 +1,118 @@
+name: Google Play signed Android AAB
+
+on:
+  workflow_dispatch:
+    inputs:
+      version_code:
+        description: Unused Google Play version code (verify in Play Console first)
+        required: true
+        type: string
+  push:
+    branches: [release/play-aab-v23]
+    paths: ['.github/workflows/google-play-aab.yml']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ryczalt-play-aab
+  cancel-in-progress: false
+
+jobs:
+  signed-aab:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      CI: '1'
+      EXPO_NO_TELEMETRY: '1'
+      VERSION_CODE: ${{ inputs.version_code || '23' }}
+      EXPECTED_UPLOAD_CERT: '68:4D:38:F3:71:5E:3C:9D:E0:20:2F:08:F9:89:DE:57:AC:EB:CF:F8:BB:69:AC:D8:84:57:86:7B:09:62:AF:AD'
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: android-actions/setup-android@v3
+        with:
+          packages: platform-tools
+      - run: sdkmanager 'platforms;android-36' 'build-tools;36.0.0' 'ndk;27.1.12297006' 'cmake;3.22.1'
+      - run: npm ci
+      - name: Align Expo CLI with Expo Doctor
+        run: npm install --no-save --package-lock=false '@expo/cli@^57.0.29'
+      - run: npm run ci
+      - run: npx expo-doctor
+      - name: Install official EAS CLI
+        run: |
+          npm install --global eas-cli
+          eas --version
+      - name: Select explicit Play version for this build only
+        run: |
+          node <<'JS'
+          const fs = require('node:fs');
+          const value = process.env.VERSION_CODE;
+          if (!/^[1-9][0-9]*$/.test(value) || Number(value) < 23 || Number(value) > 2100000000) {
+            throw new Error('Use an unused Play version code of 23 or greater');
+          }
+          const app = JSON.parse(fs.readFileSync('app.json', 'utf8'));
+          if (app.expo.android.package !== 'pl.ryczalt.rental') throw new Error('Unexpected app identity');
+          const android = app.expo.plugins.find(p => Array.isArray(p) && p[0] === 'expo-build-properties')[1].android;
+          if (!android.enableMinifyInReleaseBuilds || !android.enableShrinkResourcesInReleaseBuilds) throw new Error('Release optimization must remain enabled');
+          app.expo.android.versionCode = Number(value);
+          fs.writeFileSync('app.json', JSON.stringify(app, null, 2) + '\n');
+          const eas = JSON.parse(fs.readFileSync('eas.json', 'utf8'));
+          // Run-local version selection avoids mutating EAS's remote version counter.
+          eas.cli.appVersionSource = 'local';
+          eas.build.production.autoIncrement = false;
+          eas.build.production.credentialsSource = 'remote';
+          eas.build.production.android = { ...eas.build.production.android, buildType: 'app-bundle' };
+          fs.writeFileSync('eas.json', JSON.stringify(eas, null, 2) + '\n');
+          JS
+      - name: Build signed AAB with existing EAS upload key
+        env:
+          EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+        run: |
+          test -n "$EXPO_TOKEN" || { echo 'Existing EXPO_TOKEN is unavailable'; exit 1; }
+          mkdir -p "$RUNNER_TEMP/play-output"
+          eas build --local --non-interactive --platform android --profile production --output "$RUNNER_TEMP/play-output/ryczalt-v${VERSION_CODE}.aab"
+      - name: Verify signature, upload certificate and R8 evidence
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/play-output"
+          aab="ryczalt-v${VERSION_CODE}.aab"
+          test -s "$aab"
+          LC_ALL=C jarsigner -verify "$aab" | tee signature-verification.txt
+          grep -F 'jar verified.' signature-verification.txt
+          LC_ALL=C keytool -printcert -jarfile "$aab" > upload-certificate.txt
+          fingerprint=$(awk '/SHA256:/{print $2; exit}' upload-certificate.txt)
+          test "$fingerprint" = "$EXPECTED_UPLOAD_CERT" || { echo 'Upload certificate does not match previous Play bundle; refusing artifact'; exit 1; }
+          unzip -p "$aab" BUNDLE-METADATA/com.android.tools.build.obfuscation/proguard.map > mapping.txt
+          test -s mapping.txt
+          sha256sum "$aab" mapping.txt > sha256.txt
+          printf 'Source SHA: %s\nAndroid package: pl.ryczalt.rental\nRequested version code: %s\n' "$GITHUB_SHA" "$VERSION_CODE" > build-evidence.txt
+          cat sha256.txt
+      - name: Retain signed AAB only
+        uses: actions/upload-artifact@v4
+        with:
+          name: ryczalt-play-aab
+          path: ${{ runner.temp }}/play-output/*.aab
+          if-no-files-found: error
+          retention-days: 30
+      - name: Retain R8 mapping, hashes and signing evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: ryczalt-play-aab-evidence
+          path: |
+            ${{ runner.temp }}/play-output/mapping.txt
+            ${{ runner.temp }}/play-output/sha256.txt
+            ${{ runner.temp }}/play-output/signature-verification.txt
+            ${{ runner.temp }}/play-output/upload-certificate.txt
+            ${{ runner.temp }}/play-output/build-evidence.txt
+          if-no-files-found: error
+          retention-days: 30
