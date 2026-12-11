@@ -7,9 +7,6 @@ on:
         description: Unused Google Play version code (verify in Play Console first)
         required: true
         type: string
-  push:
-    branches: [release/play-aab-v23]
-    paths: ['.github/workflows/google-play-aab.yml']
 
 permissions:
   contents: read
@@ -25,7 +22,7 @@ jobs:
     env:
       CI: '1'
       EXPO_NO_TELEMETRY: '1'
-      VERSION_CODE: ${{ inputs.version_code || '23' }}
+      VERSION_CODE: ${{ inputs.version_code }}
       EXPECTED_UPLOAD_CERT: '68:4D:38:F3:71:5E:3C:9D:E0:20:2F:08:F9:89:DE:57:AC:EB:CF:F8:BB:69:AC:D8:84:57:86:7B:09:62:AF:AD'
     steps:
       - uses: actions/checkout@v6
@@ -50,7 +47,7 @@ jobs:
       - run: npx expo-doctor
       - name: Install official EAS CLI
         run: |
-          npm install --global eas-cli
+          npm install --global eas-cli@28.2.0
           eas --version
       - name: Select explicit Play version for this build only
         run: |
