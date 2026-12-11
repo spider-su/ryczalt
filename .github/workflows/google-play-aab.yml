@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       version_code:
-        description: Unused Google Play version code (verify in Play Console first)
+        description: Version code greater than every code in Play Console (minimum 24)
         required: true
         type: string
 
@@ -41,8 +41,6 @@ jobs:
           packages: platform-tools
       - run: sdkmanager 'platforms;android-36' 'build-tools;36.0.0' 'ndk;27.1.12297006' 'cmake;3.22.1'
       - run: npm ci
-      - name: Align Expo CLI with Expo Doctor
-        run: npm install --no-save --package-lock=false '@expo/cli@^57.0.29'
       - run: npm run ci
       - run: npx expo-doctor
       - name: Install official EAS CLI
@@ -54,8 +52,8 @@ jobs:
           node <<'JS'
           const fs = require('node:fs');
           const value = process.env.VERSION_CODE;
-          if (!/^[1-9][0-9]*$/.test(value) || Number(value) < 23 || Number(value) > 2100000000) {
-            throw new Error('Use an unused Play version code of 23 or greater');
+          if (!/^[1-9][0-9]*$/.test(value) || Number(value) <= 23 || Number(value) > 2100000000) {
+            throw new Error('Use an unused Play version code of 24 or greater (last published: 23)');
           }
           const app = JSON.parse(fs.readFileSync('app.json', 'utf8'));
           if (app.expo.android.package !== 'pl.ryczalt.rental') throw new Error('Unexpected app identity');
@@ -91,6 +89,7 @@ jobs:
           test "$fingerprint" = "$EXPECTED_UPLOAD_CERT" || { echo 'Upload certificate does not match previous Play bundle; refusing artifact'; exit 1; }
           unzip -p "$aab" BUNDLE-METADATA/com.android.tools.build.obfuscation/proguard.map > mapping.txt
           test -s mapping.txt
+          unzip -l "$aab" | grep -F "base/assets/index.android.bundle"
           sha256sum "$aab" mapping.txt > sha256.txt
           printf 'Source SHA: %s\nAndroid package: pl.ryczalt.rental\nRequested version code: %s\n' "$GITHUB_SHA" "$VERSION_CODE" > build-evidence.txt
           cat sha256.txt
@@ -112,4 +111,4 @@ jobs:
             ${{ runner.temp }}/play-output/upload-certificate.txt
             ${{ runner.temp }}/play-output/build-evidence.txt
           if-no-files-found: error
-          retention-days: 30
+          retention-days: 90

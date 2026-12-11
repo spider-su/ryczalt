@@ -34,6 +34,12 @@ An Android API 35 emulator was previously used for app launch, core local flows,
 
 The owner confirms that an earlier Android build was successfully installed on a physical Android device and its primary end-to-end rental/tax flow was completed. **Historical physical-device install and main-flow smoke: PASS (owner report).** Exact tested build SHA, APK hash, phone, OS and execution date were not supplied. This supersedes statements implying the application has *never* run on hardware, but does **not** pass the current release-candidate physical-device, notification, signing, update, restore or tax-regression gates. Preserve the existing release evidence requirements and repeat on the exact candidate. This application is `spider-su/ryczalt`, not `ryczalt_it`.
 
+## Signed Google Play closed-testing builds
+
+Run **Google Play signed Android AAB** manually only, after verifying the highest used version code in Play Console → App bundle explorer. The last owner-confirmed Alpha release is code 23 (0.1.0); select at least 24 and higher than every intervening upload. The workflow uses the existing Expo-managed upload key and pinned EAS CLI, verifies the known upload certificate, and retains the signed AAB for 30 days and R8 mapping, checksums and provenance for 90 days. Archive the evidence securely for the lifetime of each distributed release. No store upload or publishing is automatic. Verify the exact candidate and test an in-place upgrade before selecting any new release; an emulator build is not a Play-signed upgrade test.
+
+For repeatable dependencies, use `npm ci` against the committed lockfile. Do not install an unpinned Expo CLI on top of it; update compatible Expo patch dependencies and regenerate the lockfile in a reviewable PR instead.
+
 ## Documentation and legal handoff
 
 Reuse [the existing privacy policy draft](PRIVACY_POLICY.md) and [privacy evidence checklist](PRIVACY_RELEASE_EVIDENCE.md); complete the publisher/contact/effective-date fields and verify actual release SDK/network behavior before hosting the approved policy. The source is already MIT licensed; retain existing copyright and third-party notices. Before store publication, decide whether a separate user-facing EULA/terms is necessary for this offline, informational tool; do not treat the repository MIT license as a consumer privacy notice or tax accuracy warranty. Verify the tax disclaimer, support route, content rating, Play Data safety and current distribution requirements. Do not duplicate these documents.
