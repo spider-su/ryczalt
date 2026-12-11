@@ -22,3 +22,20 @@ or form values are stored. No traffic should be manufactured for reporting.
 Verify via a labeled operator smoke test (exclude that test from volunteer
 engagement evidence), then inspect the dataset after ingestion. The existing
 Cloudflare Web Analytics page-view beacon is unchanged.
+
+## Cloudflare Workers Builds
+
+The existing production Worker is linked to this repository with production branch
+`main`, root directory `/`, and preview builds disabled. The GitHub App installation
+is restricted to the two Ryczałt repositories. Production build and deploy commands:
+
+```sh
+node --test workers/beta-events.test.mjs
+npx wrangler deploy
+```
+
+A merge into `main` triggers the Cloudflare build. Check the build log, deployment
+version and live website after changes; a green GitHub CI check alone does not
+establish a successful Cloudflare deployment. Keep manual Wrangler deployment as
+a recovery option for an already authorized operator. Do not upload the site as
+static-only assets, which would remove the event collector.
