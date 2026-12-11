@@ -1,0 +1,55 @@
+name: Mobile dependency audit
+
+on:
+  pull_request:
+    paths:
+      - 'package.json'
+      - 'package-lock.json'
+      - '.github/workflows/mobile-dependency-audit.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: .
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+      - name: Audit locked dependencies (all and production)
+        run: |
+          set -euo pipefail
+          mkdir -p audit-reports
+          # Exit 1 may indicate findings; an invalid/failed registry response must fail CI.
+          npm audit --package-lock-only --json > audit-reports/all.json || test "$?" -eq 1
+          npm audit --package-lock-only --omit=dev --json > audit-reports/production.json || test "$?" -eq 1
+          node <<'JS'
+          const fs = require('node:fs');
+          for (const scope of ['all', 'production']) {
+            const report = JSON.parse(fs.readFileSync('audit-reports/'+scope+'.json','utf8'));
+            if (report.error || !report.metadata?.vulnerabilities || !report.vulnerabilities) {
+              throw new Error('npm audit did not return a valid report for '+scope);
+            }
+            console.log(scope, JSON.stringify(report.metadata.vulnerabilities));
+            for (const [name, info] of Object.entries(report.vulnerabilities)) {
+              if (info.severity === 'high' || info.severity === 'critical') {
+                console.log(name, info.severity, info.range, info.isDirect ? 'direct' : 'transitive');
+              }
+            }
+          }
+          JS
+      - name: Retain audit reports for vulnerability triage
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mobile-dependency-audit
+          path: audit-reports/*.json
+          if-no-files-found: warn
+          retention-days: 14
